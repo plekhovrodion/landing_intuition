@@ -692,6 +692,33 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   .chat-nb ~ .chat-input { top: 554px; }
   .scene { margin-top: 12px; }
   .rd.aud { font-size: 19px; }
+
+  .practice { margin: 16px; font-size: 19px; line-height: 1.24; }
+  .practice h4 { margin: 0 0 14px; font-size: 25px; line-height: 1.1; }
+  .practice button { cursor: pointer; font: inherit; text-align: left; }
+  .practice button:focus-visible { outline: 3px solid #346dff; outline-offset: 2px; }
+  .practice .hint { color: #575965; font-size: 17px; margin-bottom: 12px; }
+  .practice .feedback { padding: 13px 15px; border-radius: 15px; background: #e2ebff; color: #17438e; font-size: 18px; }
+  .practice .good { color: #115c35; background: #daf6e6; }
+  .practice .retry { color: #923313; background: #ffebdf; }
+
+  .paper { background: white; border-radius: 18px; padding: 15px 17px; margin-bottom: 12px; }
+  .paper b { display: block; font-size: 16px; color: #595b68; margin-bottom: 6px; }
+  .paper blockquote { margin: 0; font: 21px/1.25 var(--serif); }
+  .paper mark { color: inherit; background: transparent; transition: background .45s; }
+  .paper mark.on { background: #ffe49a; }
+  .paper .evidence.on { background: #bef1d9; }
+  .paper.review { background: #e8e6ff; color: #362f76; }
+  .paper.review b { color: #5345bc; }
+  .paper.revision { background: #dbf7e7; color: #124f30; }
+  .paper.revision b { color: #126342; }
+  .test button { width: 100%; border-radius: 16px; border: 2px solid transparent; background: white;
+    display: flex; align-items: center; gap: 12px; color: #182039; padding: 12px; margin-bottom: 10px; }
+  .test button span { display: grid; place-items: center; flex: none; width: 36px; height: 36px;
+    border-radius: 50%; color: #2851ba; background: #e6ecff; font-weight: 650; }
+  .test button[aria-pressed="true"] { border-color: #dc672e; background: #fff3e9; }
+  .test button[data-correct][aria-pressed="true"] { border-color: #219065; background: #e7fbee; }
+  .test button[data-correct][aria-pressed="true"] span { color: white; background: #168554; }
 </style>
 </head>
 <body>
@@ -753,33 +780,34 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">ОГЭ по литературе</h3>
-        <p class="t-body">После разбора отрывка ИИ проверяет твой ответ и отмечает, где нужен пример из текста.</p>
+        <p class="t-body">ИИ показывает, какой фразой из отрывка можно подкрепить твой ответ.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
           <div class="phone phone--sm" aria-hidden="true">
             <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
+              <div class="scr study" data-timeline>
                 <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
             <div class="nb">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Капитанская дочка</span>
               <span class="nb__act">Aa</span>
             </div>
-            <h4>Почему Гринёв отказался?</h4><p class="sub">ОГЭ по литературе · анализ фрагмента</p>
-                <div class="ios-card fx" data-at="200">
-                  <span class="chip">Вопрос</span>
-                  <p class="ios-txt">Как в разговоре с Пугачёвым проявляется характер Гринёва?</p>
+                <div class="practice">
+                  <h4>Почему Гринёв не стал служить Пугачёву?</h4>
+                  <div class="paper">
+                    <b>«Капитанская дочка» · глава VIII</b>
+                    <blockquote>«<mark class="evidence" data-at="2200">Я присягал государыне императрице</mark>: тебе служить не могу».</blockquote>
+                  </div>
+                  <div class="paper fx" data-at="450">
+                    <b>Твой ответ</b>
+                    Гринёв <mark data-at="1200">верен своему слову</mark>.
+                  </div>
+                  <div class="paper review fx" data-at="1400">
+                    <b>✦ ИИ · нужен пример из текста</b>
+                    Какое слово дал Гринёв? В выделенной строке он сам говорит, кому присягал.
+                  </div>
                 </div>
-                <div class="ios-card fx" data-at="1050">
-                  <span class="chip">Твой ответ</span>
-                  <p class="ios-txt">Гринёв поступает честно, потому что верен присяге.</p>
-                </div>
-                <div class="ios-card fx" data-at="1900">
-                  <span class="chip">Подсказка ИИ</span>
-                  <p class="ios-txt">Что Гринёв отказывается обещать Пугачёву? Добавь его слова в ответ.</p>
-                </div>
-                <span class="ios-btn ios-btn--fill fx" data-at="2900">Дополнить ответ</span>
               </div>
             </div>
           </div>
@@ -790,33 +818,27 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">ЕГЭ по литературе</h3>
-        <p class="t-body">Задания на сопоставление помогают найти общее в поступках героев из разных книг.</p>
+        <p class="t-body">Тест на сопоставление героев даёт разбор каждого ответа.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
-          <div class="phone phone--sm" aria-hidden="true">
+          <div class="phone phone--sm">
             <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
-                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
-            <div class="nb">
+              <div class="scr study" data-timeline>
+                <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb__icons" data-status></span></div>
+            <div class="nb" aria-hidden="true">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Капитанская дочка</span>
               <span class="nb__act">Aa</span>
             </div>
-            <h4>Два героя перед выбором</h4><p class="sub">ЕГЭ по литературе · сопоставление</p>
-                <div class="ios-card fx" data-at="200">
-                  <span class="chip">Вопрос</span>
-                  <p class="ios-txt">Чем похожи Гринёв и купец Калашников в разговоре с правителем?</p>
+                <div class="practice test" role="group" aria-labelledby="test-question">
+                  <p class="hint">ЕГЭ · тест на сопоставление</p>
+                  <h4 id="test-question">Что общего у Гринёва и купца Калашникова?</h4>
+                  <button type="button" aria-pressed="false" data-explanation="Гринёв — офицер, а Калашников — купец. Что для них важнее собственной жизни?"><span>А</span>Оба служат в армии</button>
+                  <button type="button" aria-pressed="false" data-correct data-explanation="Верно! Гринёв верен присяге, а Калашников защищает честь семьи. Оба рискуют жизнью."><span>Б</span>Оба ставят честь выше жизни</button>
+                  <button type="button" aria-pressed="false" data-explanation="Калашников признаётся царю в своём поступке. Вспомни, чем он рискует."><span>В</span>Оба скрывают правду ради спасения</button>
+                  <p class="feedback" role="status">Выбери вариант, чтобы увидеть разбор.</p>
                 </div>
-                <div class="ios-card fx" data-at="1050">
-                  <span class="chip">А. С. Пушкин</span>
-                  <p class="ios-txt">Гринёв отказывается служить Пугачёву, рискуя жизнью.</p>
-                </div>
-                <div class="ios-card fx" data-at="1900">
-                  <span class="chip">М. Ю. Лермонтов</span>
-                  <p class="ios-txt">Калашников признаётся царю, что убил опричника намеренно.</p>
-                </div>
-                <span class="ios-btn ios-btn--fill fx" data-at="2900">Сформулировать сходство</span>
               </div>
             </div>
           </div>
@@ -827,62 +849,34 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">Проверка сочинения</h3>
-        <p class="t-body">ИИ показывает, где в черновике есть пересказ, но не хватает объяснения.</p>
+        <p class="t-body">ИИ выделяет пересказ в черновике и показывает, как объяснить поступок героя.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
           <div class="phone phone--sm" aria-hidden="true">
             <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
+              <div class="scr study" data-timeline>
                 <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
             <div class="nb">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Капитанская дочка</span>
               <span class="nb__act">Aa</span>
             </div>
-            <div class="msgs"><span class="msgs__time">Разбор черновика</span>
-                  <div class="b b--me fx" data-at="250">Гринёв поступает честно. Он разговаривает с Пугачёвым.</div>
-                  <div class="b b--them fx" data-at="1750">Ты назвал сцену. А какие слова Гринёва показывают, что он верен присяге?</div>
-                  <div class="b b--me fx" data-at="3250">Он прямо говорит, что не может служить Пугачёву, хотя тот может его казнить.</div>
-                  <div class="b b--them fx" data-at="4750">Теперь есть и поступок, и цена выбора. Как этот пример помогает ответить на вопрос о чести?</div>
-</div><div class="chat-input"><div class="chat-input__field">Дополнить ответ…</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Цитаты по темам</h3>
-        <p class="t-body">Цитаты сохраняются вместе с главой. К сочинению о чести легко найти слова Гринёва.</p>
-      </div>
-      <div class="feature__media" data-play>
-        <div class="feature__phone">
-          <div class="phone phone--sm" aria-hidden="true">
-            <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
-                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
-            <div class="nb">
-              <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
-              <span class="nb__title">Капитанская дочка</span>
-              <span class="nb__act">Aa</span>
-            </div>
-            <h4>Мои цитаты</h4><p class="sub">Честь · 3 фрагмента</p>
-                <div class="ios-card fx" data-at="200">
-                  <span class="chip">Глава I · Наказ отца</span>
-                  <p class="ios-txt">«…береги платье снову, а честь смолоду».</p>
+                <div class="practice">
+                  <h4>В чём доброта Гринёва?</h4>
+                  <div class="paper">
+                    <b>Мой черновик</b>
+                    Гринёв добр к незнакомцу. <mark data-at="650">Он дарит вожатому свой заячий тулуп.</mark>
+                  </div>
+                  <div class="paper review fx" data-at="1250">
+                    <b>✦ ИИ · здесь только пересказ</b>
+                    Что этот поступок говорит о герое? Почему этот подарок был так важен для вожатого?
+                  </div>
+                  <div class="paper revision fx" data-at="2900">
+                    <b>✓ Доработанный фрагмент</b>
+                    Гринёв замечает, что вожатый мёрзнет в одной рубахе. Отдавая тулуп, он заботится о человеке, которого едва знает.
+                  </div>
                 </div>
-                <div class="ios-card fx" data-at="1050">
-                  <span class="chip">Глава VIII · Присяга</span>
-                  <p class="ios-txt">«Я присягал государыне императрице: тебе служить не могу».</p>
-                </div>
-                <div class="ios-card fx" data-at="1900">
-                  <span class="chip">Глава VIII · Честность</span>
-                  <p class="ios-txt">«Голова моя в твоей власти: отпустишь меня — спасибо; казнишь — бог тебе судья…»</p>
-                </div>
-                <span class="ios-btn ios-btn--fill fx" data-at="2900">Открыть главу VIII</span>
               </div>
             </div>
           </div>
@@ -1250,6 +1244,20 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     if (!a.timer) a.timer = setInterval(function () { a.tick(); }, 360);
   };
   Audio.prototype.stop = function () { clearInterval(this.timer); this.timer = null; };
+
+
+  const test = document.querySelector('.test');
+  const options = test.querySelectorAll('button');
+  const result = test.querySelector('[role="status"]');
+  options.forEach(function (option) {
+    option.addEventListener('click', function () {
+      options.forEach(function (item) {
+        item.setAttribute('aria-pressed', String(item === option));
+      });
+      result.className = option.hasAttribute('data-correct') ? 'feedback good' : 'feedback retry';
+      result.textContent = option.dataset.explanation;
+    });
+  });
 
   // Первый экран: проигрываем сразу
   var heroTl = new Timeline(document.querySelector('.hero [data-timeline]'));

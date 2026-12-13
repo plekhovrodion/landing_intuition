@@ -711,6 +711,33 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   .choice { background: white; padding: 16px; margin-top: 9px; border-radius: 15px; font-weight: 600; font-size: 18px; }
   .choice.on { background: #d5f7dd; color: #126235; box-shadow: inset 0 0 0 2px #4bb26a; }
   .quiz .reward { margin: 18px 0 0; background: #e5ddff; border-radius: 16px; padding: 16px; color: #462591; font-size: 17px; }
+
+  .practice { margin: 16px; font-size: 19px; line-height: 1.24; }
+  .practice h4 { margin: 0 0 14px; font-size: 25px; line-height: 1.1; }
+  .practice button { cursor: pointer; font: inherit; text-align: left; }
+  .practice button:focus-visible { outline: 3px solid #346dff; outline-offset: 2px; }
+  .practice .hint { color: #575965; font-size: 17px; margin-bottom: 12px; }
+  .practice .feedback { padding: 13px 15px; border-radius: 15px; background: #e2ebff; color: #17438e; font-size: 18px; }
+  .practice .good { color: #115c35; background: #daf6e6; }
+  .practice .retry { color: #923313; background: #ffebdf; }
+
+  .portrait { background: url("img/dubrovsky-portraits.jpg") center / 300% 100%; }
+  .person { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 19px; background: white; margin-bottom: 11px; }
+  .person .portrait { width: 94px; height: 94px; flex: none; border-radius: 15px; }
+  .father { background-position: left; }
+  .neighbor { background-position: right; }
+  .person b { display: block; line-height: 1.12; margin: 4px 0; }
+  .person small { font-size: 15px; font-weight: 650; color: #5342bf; }
+  .person p { color: #464955; font-size: 16px; }
+  .events { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
+  .events button { background: white; display: flex; gap: 12px; align-items: center; min-height: 86px;
+    padding: 9px 13px 9px 9px; border: 2px solid transparent; border-radius: 17px; color: #1f2941; width: 100%; }
+  .events .art, .events .portrait { width: 66px; height: 66px; border-radius: 11px; flex: none; }
+  .events b { margin-left: auto; border-radius: 50%; flex: none; width: 32px; height: 32px;
+    display: grid; place-items: center; color: #346dff; background: #e6ecff; }
+  .events [aria-disabled="true"] { background: #e5fbef; border-color: #38a873; cursor: default; }
+  .events [aria-disabled="true"] b { color: white; background: #168554; }
+  .practice .reset-story { font-size: 16px; color: #215cc2; border: none; background: none; float: right; padding: 7px; }
 </style>
 </head>
 <body>
@@ -982,33 +1009,34 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">Кто есть кто</h3>
-        <p class="t-body">Карточки героев помогут отличить двух Дубровских и вспомнить, кто с кем поссорился.</p>
+        <p class="t-body">Портреты и короткие подписи помогают отличить отца от сына и вспомнить, кто с кем в ссоре.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
           <div class="phone phone--sm" aria-hidden="true">
             <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
+              <div class="scr study" data-timeline>
                 <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
             <div class="nb">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Дубровский</span>
               <span class="nb__act">Aa</span>
             </div>
-            <h4>Два Дубровских</h4><p class="sub">К началу главы III</p>
-                <div class="ios-card fx" data-at="200">
-                  <span class="chip">Отец</span>
-                  <p class="ios-txt"><b>Андрей Гаврилович</b> живёт в Кистенёвке. Поссорился с соседом Троекуровым.</p>
+                <div class="practice">
+                  <h4>Герои «Дубровского»</h4>
+                  <div class="person fx" data-at="100">
+                    <span class="portrait father"></span>
+                    <div><small>Отец Владимира</small><b>Андрей Дубровский</b><p>Поссорился с соседом Троекуровым.</p></div>
+                  </div>
+                  <div class="person fx" data-at="650">
+                    <span class="portrait"></span>
+                    <div><small>Сын Андрея</small><b>Владимир Дубровский</b><p>Вернулся из Петербурга к больному отцу.</p></div>
+                  </div>
+                  <div class="person fx" data-at="1200">
+                    <span class="portrait neighbor"></span>
+                    <div><small>Сосед Дубровских</small><b>Кирила Троекуров</b><p>Отсудил имение у своего бывшего друга Андрея.</p></div>
+                  </div>
                 </div>
-                <div class="ios-card fx" data-at="1050">
-                  <span class="chip">Сын</span>
-                  <p class="ios-txt"><b>Владимир</b> служит в Петербурге. С детства жил вдали от отца.</p>
-                </div>
-                <div class="ios-card fx" data-at="1900">
-                  <span class="chip">Сосед</span>
-                  <p class="ios-txt"><b>Кирила Петрович Троекуров</b> отсудил у Андрея Гавриловича имение.</p>
-                </div>
-                <span class="ios-btn ios-btn--fill fx" data-at="2900">Вернуться к главе</span>
               </div>
             </div>
           </div>
@@ -1019,25 +1047,30 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">Тренировка пересказа</h3>
-        <p class="t-body">Вопросы по главе помогут вспомнить важные события перед ответом у доски.</p>
+        <p class="t-body">Карточки помогают восстановить порядок событий и составить план ответа у доски.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
-          <div class="phone phone--sm" aria-hidden="true">
+          <div class="phone phone--sm">
             <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
-                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
-            <div class="nb">
+              <div class="scr study" data-timeline>
+                <div class="sb" aria-hidden="true"><span>9:41</span><span class="sb__icons" data-status></span></div>
+            <div class="nb" aria-hidden="true">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Дубровский</span>
               <span class="nb__act">Aa</span>
             </div>
-            <div class="msgs"><span class="msgs__time">Пересказ · глава I</span>
-                  <div class="b b--me fx" data-at="250">Троекуров с Дубровским поссорились из-за собак.</div>
-                  <div class="b b--them fx" data-at="1750">Вспомни, что сказал псарь. Почему его слова задели Дубровского?</div>
-                  <div class="b b--me fx" data-at="3250">Он посмеялся над бедным домом Дубровского. А Троекуров только хохотал.</div>
-                  <div class="b b--them fx" data-at="4750">Теперь понятно, почему Дубровский уехал. Что он потом потребовал в письме?</div>
-</div><div class="chat-input"><div class="chat-input__field">Ответить своими словами…</div></div>
+                <div class="practice story" role="group" aria-labelledby="story-title">
+                  <button type="button" class="reset-story">Заново</button>
+                  <h4 id="story-title">План пересказа</h4>
+                  <p class="hint">Глава III · Возвращение домой</p>
+                  <div class="events">
+                    <button type="button" data-step="3"><span class="art home"></span>Владимир приезжает в Кистенёвку<b>+</b></button>
+                    <button type="button" data-step="1"><span class="art letter"></span>Владимир получает письмо от няни<b>+</b></button>
+                    <button type="button" data-step="2"><span class="portrait"></span>Владимир встречает на станции кучера Антона<b>+</b></button>
+                  </div>
+                  <p class="feedback" role="status">Что было сначала? Нажимай на события по порядку.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -1250,6 +1283,41 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     if (!a.timer) a.timer = setInterval(function () { a.tick(); }, 360);
   };
   Audio.prototype.stop = function () { clearInterval(this.timer); this.timer = null; };
+
+
+  const story = document.querySelector('.story');
+  const events = story.querySelector('.events');
+  const feedback = story.querySelector('[role="status"]');
+  const initialHint = feedback.textContent;
+  const cards = Array.from(events.children);
+  let next = 1;
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      if (card.hasAttribute('aria-disabled')) return;
+      if (Number(card.dataset.step) !== next) {
+        feedback.className = 'feedback retry';
+        feedback.textContent = next === 1 ? 'Что заставило Владимира уехать из Петербурга?' : 'Кто встретил Владимира на станции?';
+        return;
+      }
+      card.setAttribute('aria-disabled', 'true');
+      card.querySelector('b').textContent = next;
+      events.insertBefore(card, events.children[next - 1]);
+      card.focus({ preventScroll: true });
+      next++;
+      feedback.className = 'feedback good';
+      feedback.textContent = next > cards.length ? 'План готов! Теперь расскажи по нему, как Владимир вернулся домой.' : 'Верно! Что случилось дальше?';
+    });
+  });
+  story.querySelector('.reset-story').addEventListener('click', function () {
+    next = 1;
+    cards.forEach(function (card) {
+      card.removeAttribute('aria-disabled');
+      card.querySelector('b').textContent = '+';
+      events.appendChild(card);
+    });
+    feedback.className = 'feedback';
+    feedback.textContent = initialHint;
+  });
 
   // Первый экран: проигрываем сразу
   var heroTl = new Timeline(document.querySelector('.hero [data-timeline]'));
