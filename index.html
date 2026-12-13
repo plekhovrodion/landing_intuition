@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ребёнок читает, но не понимает? — Интуиция для 1–4 классов</title>
-<meta name="description" content="ИИ объяснит незнакомые слова прямо в книге. Книги для 1–4 классов в приложении «Интуиция».">
+<title>Интуиция — Читалка с ИИ для детей</title>
+<meta name="description" content="Если ребёнку трудно читать самому, приложение озвучит книгу и объяснит непонятные слова.">
 <link rel="canonical" href="https://plekhovrodion.github.io/landing_intuition/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -660,9 +660,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .shelf:not(.in) .book--lean { transform: rotate(-8deg); }
   }
 
-  .hero__head { top: 104px; gap: 28px; }
-  .hero__class { font-size: 24px; font-weight: 600; color: var(--lime); line-height: 1.1; }
-  .hero__head .t-hero { width: 1150px; font-size: min(94px, 8.2vw); }
+  .hero__head .t-hero { width: 1150px; }
   .hero__head .t-lead { width: 720px; text-wrap: balance; }
   .t-title, .t-feature, .card__title, .final .t-lead { text-wrap: balance; }
   .t-title { font-size: min(76px, 6vw); width: 960px; }
@@ -677,8 +675,6 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .card__title { font-size: 32px; }
   }
   @media (max-width: 900px) {
-    .hero__head { top: 81px; gap: 19px; }
-    .hero__class { font-size: 18px; }
     .hero__head .t-hero { font-size: min(64px, 8.5vw); }
     .hero__head .t-lead { width: 495px; font-size: clamp(19px, 5vw, 24px); }
     .hero__phone { top: clamp(302px, 57vw, 375px); }
@@ -690,6 +686,18 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .t-title, .final .t-hero { font-size: min(44px, 8.6vw); }
     .t-feature { font-size: min(34px, 8vw); }
     .shelf { zoom: min(.6, calc((100vw - 40px) / 990px)); }
+  }
+
+  .hero__head .t-hero { font-size: min(94px, 8.1vw); }
+  .hero__head .t-lead { width: 815px; }
+  .hero__head { top: 124px; gap: 34px; }
+  .chat-input { top: 554px; }
+  @media (max-width: 900px) {
+    .hero__head { top: 90px; gap: 24px; }
+    .hero__head .t-hero { font-size: min(64px, 8.7vw); }
+    .hero__head .t-lead { width: 560px; }
+    .hero__phone { top: clamp(320px, 63vw, 386px); }
+    .hero { height: clamp(814px, 115vw, 884px); }
   }
 </style>
 </head>
@@ -708,9 +716,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <img class="hero__bg hero__bg--1" src="img/hero-bg-1.svg" width="1771" height="1771" alt="">
     <img class="hero__bg hero__bg--2" src="img/hero-bg-2.svg" width="1565" height="1565" alt="">
     <div class="hero__head">
-      <p class="hero__class">Чтение с ИИ · 1–4 классы</p>
-      <h1 class="t-hero">Ребёнок читает,<br>но не понимает?</h1>
-      <p class="t-lead">ИИ объяснит незнакомые слова прямо в книге</p>
+      <h1 class="t-hero">Читалка с ИИ<br>для детей</h1>
+      <p class="t-lead">Если ребёнку трудно читать самому, приложение озвучит книгу и объяснит непонятные слова.</p>
     </div>
     <div class="hero__phone">
       <div class="phone" aria-hidden="true">
@@ -747,13 +754,13 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 2. Возможности -->
   <section class="section features" id="features">
-    <h2 class="t-title" data-reveal>Как понять сложный отрывок</h2>
+    <h2 class="t-title" data-reveal>Что помогает читать самостоятельно</h2>
 
     <!-- Оживление сцен -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Картинка к отрывку</h3>
-        <p class="t-body">Ребёнок выделит описание каморки папы Карло и увидит, как она выглядит.</p>
+        <h3 class="t-feature">Оживление сцен</h3>
+        <p class="t-body">ИИ рисует иллюстрацию к отрывку. Ребёнку легче представить, что происходит в книге.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -789,11 +796,10 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       </div>
     </div>
 
-    <!-- ИИ-помощник -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Подсказки к словам</h3>
-        <p class="t-body">Что такое азбука? Достаточно нажать на слово в тексте.</p>
+        <h3 class="t-feature">ИИ-помощник</h3>
+        <p class="t-body">Незнакомые слова объясняются простым языком прямо в тексте.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -828,11 +834,10 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       </div>
     </div>
 
-    <!-- Общение с героями -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Вопросы героям</h3>
-        <p class="t-body">Пусть ребёнок спросит у Буратино, зачем он продал азбуку.</p>
+        <h3 class="t-feature">Чат с героями</h3>
+        <p class="t-body">Ребёнок может спросить у Буратино, зачем он продал азбуку, и обсудить его поступок.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -846,7 +851,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
                   <div class="chat-name">Буратино ›</div>
                 </div>
                 <div class="msgs">
-                  <span class="msgs__time">Герой из книги · сегодня</span>
+                  <span class="msgs__time">Диалог с героем · ИИ</span>
                   <div class="b b--me fx" data-at="300">Буратино, зачем ты продал азбуку?</div>
                   <div class="b b--them fx tp" data-at="1100" data-typed="2300"><span class="dots"><i></i><i></i><i></i></span><span class="txt">Я увидел афишу кукольного театра и очень-очень захотел посмотреть! 🎭</span></div>
                   <div class="b b--me fx" data-at="3400">А папе Карло не было обидно?</div>
@@ -863,11 +868,10 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
       </div>
     </div>
 
-    <!-- Озвучка -->
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">Чтение вслух</h3>
-        <p class="t-body">Диктор читает, а подсветка помогает следить за строкой.</p>
+        <p class="t-body">Диктор читает, а слова подсвечиваются. Ребёнку проще следить за строкой.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -936,21 +940,21 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 4. Только чтение -->
   <section class="section focus">
-    <h2 class="t-title" data-reveal>Как следить за чтением</h2>
+    <h2 class="t-title" data-reveal>Что видно родителям</h2>
     <div class="cards">
       <article class="card" data-reveal style="--d:0s">
         <h3 class="card__title">Книги</h3>
-        <p class="card__text">Посмотрите, какую книгу сейчас читает ребёнок.</p>
+        <p class="card__text">В отчёте видно, какую книгу читает ребёнок.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><path fill="#c8f169" d="M10 38Q54 20 100 44Q146 20 190 38V172Q142 154 100 178Q54 154 10 172Z"/><path stroke="#346dff" stroke-width="10" fill="none" d="M100 44V178M30 70L76 74M30 96L76 100M124 74L170 70M124 100L170 96"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.12s">
         <h3 class="card__title">Цель на день</h3>
-        <p class="card__text">Договоритесь читать по 10 минут в день и задайте цель в приложении.</p>
+        <p class="card__text">В приложении можно задать цель, например 10 минут чтения в день.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><rect x="25" y="15" width="150" height="174" rx="23" fill="#c8f169"/><path stroke="#346dff" stroke-width="10" fill="none" d="M47 64L58 75L77 50M90 64H152M47 106L58 117L77 92M90 106H152M47 148L58 159L77 134M90 148H152"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.24s">
         <h3 class="card__title">Время чтения</h3>
-        <p class="card__text">В отчёте видно, сколько минут ребёнок читал сегодня.</p>
+        <p class="card__text">Отчёт показывает, сколько минут ребёнок читал сегодня.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><rect x="80" y="8" width="40" height="22" rx="6" fill="#346dff"/><circle cx="100" cy="114" r="80" fill="#c8f169"/><path class="card__hand" d="M100 114V62" stroke="#346dff" stroke-width="14" stroke-linecap="round"/><path d="M100 114l34 24" stroke="#346dff" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="114" r="12" fill="#346dff"/></svg>
       </article>
     </div>
@@ -1116,18 +1120,20 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   // Первый экран: проигрываем сразу
   var heroTl = new Timeline(document.querySelector('.hero [data-timeline]'));
-  setTimeout(function () { heroTl.play(); }, 1200);
+  heroTl.play();
 
   // Карточки фич: запуск, когда видны
   var players = new Map();
   document.querySelectorAll('[data-play]').forEach(function (media) {
     var scr = media.querySelector('.scr');
-    players.set(media, scr.hasAttribute('data-audio') ? new Audio(scr) : new Timeline(scr));
+    var player = scr.hasAttribute('data-audio') ? new Audio(scr) : new Timeline(scr);
+    if (player instanceof Timeline) player.final();
+    players.set(media, player);
   });
   var playIO = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var p = players.get(e.target);
-      if (e.isIntersecting) { e.target.classList.add('in'); if (!e.target._on) { e.target._on = true; setTimeout(function () { p.play(); }, 500); } }
+      if (e.isIntersecting) { e.target.classList.add('in'); if (!e.target._on) { e.target._on = true; p.play(); } }
       else if (e.target._on) { e.target._on = false; p.stop(); }
     });
   }, { threshold: 0.35 });

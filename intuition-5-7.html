@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Как пересказать главу у доски? — Интуиция для 5–7 классов</title>
-<meta name="description" content="ИИ напомнит, кто есть кто, и задаст вопросы по главе. Книги для 5–7 классов в приложении «Интуиция».">
+<title>Интуиция — Читалка с ИИ для школы</title>
+<meta name="description" content="Скучно читать классику? Здесь есть рилсы по главам, квизы и чат с героями.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto:wght@400&display=swap" rel="stylesheet">
@@ -285,6 +285,45 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   .hero-ask__label { width: 100%; font-size: 13px; color: #8e8e93; }
   .hero-ask__q { font-size: 15px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(94, 92, 230, .35); color: #5e5ce6; }
 
+  /* Озвучка */
+  .aud .w { border-radius: 5px; padding: 0 1px; margin: 0 -1px; transition: background .25s, color .25s; color: #b4b4bb; }
+  .aud .w.done { color: #1c1c1e; }
+  .aud .w.now { background: #ffe36e; color: #1c1c1e; }
+  .player { margin: 22px 16px 0; padding: 14px 16px 16px; border-radius: 22px; background: #f2f2f7; }
+  .player__top { display: flex; gap: 12px; align-items: center; }
+  .player__cover { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: none; }
+  .player__meta { flex: 1; }
+  .player__name { font-size: 16px; font-weight: 600; }
+  .player__sub { font-size: 14px; color: #8e8e93; margin-top: 2px; }
+  .player__speed { font-size: 14px; font-weight: 600; color: var(--ios-blue); background: rgba(0, 122, 255, .12); border-radius: 8px; padding: 4px 8px; }
+  .player__bar { height: 4px; border-radius: 2px; background: rgba(60, 60, 67, .18); margin-top: 16px; overflow: hidden; }
+  .player__bar span { display: block; height: 100%; width: 0; background: #1c1c1e; border-radius: 2px; transition: width .35s linear; }
+  .player__time { display: flex; justify-content: space-between; font-size: 12px; color: #8e8e93; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .player__ctrl { display: flex; justify-content: center; align-items: center; gap: 44px; margin-top: 8px; }
+  .player__ctrl svg { display: block; }
+
+  /* Оживление сцен */
+  .scene { margin: 18px 16px 0; padding: 12px; }
+  .scene__img { position: relative; height: 214px; border-radius: 14px; overflow: hidden; background: #eceff7; }
+  .scene__img::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.75) 45%, transparent 70%) -100% 0 / 60% 100% no-repeat, linear-gradient(135deg, #e3e8ff, #f6e9ff 60%, #fff4dd);
+    animation: shimmer 1.4s linear infinite;
+  }
+  .scene__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scene__img .fx { transform: scale(1.06); transition: opacity .8s, transform 1.6s var(--ease); }
+  .scene__img .fx.on { transform: none; }
+  .scene__row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 0 4px; }
+  .scene__state { position: relative; height: 26px; flex: 1; }
+  .scene__state .chip { position: absolute; left: 0; top: 0; }
+
+  /* Общение с героями: iMessage */
+  .chat-nb { flex: none; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-bottom: .5px solid rgba(60, 60, 67, .12); position: relative; background: rgba(249, 249, 249, .94); }
+  .chat-nb .nb__back { position: absolute; left: 10px; top: 14px; min-width: 0; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; }
+  .chat-name { font-size: 12px; color: #1c1c1e; }
   .msgs { padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; line-height: 1.3; }
   .msgs__time { align-self: center; font-size: 12px; color: #8e8e93; margin: 6px 0 4px; }
   .b { max-width: 78%; padding: 8px 14px; border-radius: 20px; }
@@ -600,9 +639,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   .b { max-width: 88%; }
   .chat-input { top: 550px; }
   .hero-pop .ios-txt { font-size: 18px; }
-  .hero__head { top: 104px; gap: 28px; }
-  .hero__class { font-size: 24px; font-weight: 600; color: var(--lime); line-height: 1.1; }
-  .hero__head .t-hero { width: 1150px; font-size: min(94px, 8.2vw); }
+  .hero__head .t-hero { width: 1150px; }
   .hero__head .t-lead { width: 720px; text-wrap: balance; }
   .t-title, .t-feature, .card__title, .final .t-lead { text-wrap: balance; }
   .t-title { font-size: min(76px, 6vw); width: 960px; }
@@ -617,8 +654,6 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .card__title { font-size: 32px; }
   }
   @media (max-width: 900px) {
-    .hero__head { top: 81px; gap: 19px; }
-    .hero__class { font-size: 18px; }
     .hero__head .t-hero { font-size: min(64px, 8.5vw); }
     .hero__head .t-lead { width: 495px; font-size: clamp(19px, 5vw, 24px); }
     .hero__phone { top: clamp(302px, 57vw, 375px); }
@@ -631,6 +666,51 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .t-feature { font-size: min(34px, 8vw); }
     .shelf { zoom: min(.6, calc((100vw - 40px) / 990px)); }
   }
+
+  .hero__head .t-hero { font-size: min(94px, 8.1vw); }
+  .hero__head .t-lead { width: 815px; }
+  .hero__head { top: 124px; gap: 34px; }
+  .chat-input { top: 554px; }
+  @media (max-width: 900px) {
+    .hero__head { top: 90px; gap: 24px; }
+    .hero__head .t-hero { font-size: min(64px, 8.7vw); }
+    .hero__head .t-lead { width: 560px; }
+    .hero__phone { top: clamp(320px, 63vw, 386px); }
+    .hero { height: clamp(814px, 115vw, 884px); }
+  }
+
+  .art { display: block; background-image: url("img/pushkin.jpg"); background-size: 202% 202%; }
+  .letter { background-position: left top; }
+  .home { background-position: right top; }
+  .fire { background-position: left bottom; }
+  .gift { background-position: right bottom; }
+  .scene__img { height: 300px; }
+  .scene__img .art { position: absolute; inset: 0; }
+  .avatar.gift { background-size: 355% 355%; background-position: 76% 78%; }
+  .chat-nb + .msgs { font-size: 17px; gap: 8px; padding: 10px 14px; }
+  .chat-nb + .msgs .b { max-width: 82%; }
+  .chat-nb ~ .chat-input { top: 554px; }
+  .scene { margin-top: 12px; }
+  .rd.aud { font-size: 19px; }
+
+  .hero .reel { height: 450px; }
+  .hero .frame .art { width: 460px; height: 460px; left: -36px; }
+  .reel { position: relative; margin: 12px; height: 470px; background: #182039; color: white; border-radius: 22px; overflow: hidden; }
+  .frame { position: absolute; inset: 0; opacity: 0; transition: opacity .45s; overflow: hidden; }
+  .frame.on { opacity: 1; }
+  .frame .art { position: absolute; width: 480px; height: 480px; left: -48px; }
+  .frame.on .art { animation: closeup 4.6s ease-out both; }
+  @keyframes closeup { to { transform: scale(1.13); } }
+  .frame p { position: absolute; inset: auto 0 0; background: linear-gradient(transparent, #0a0f21eb); padding: 110px 22px 28px; font-size: 23px; line-height: 1.16; font-weight: 650; }
+  .reel strong { position: absolute; left: 20px; top: 18px; background: #10162db3; border-radius: 18px; padding: 7px 14px; font-size: 14px; }
+  .quiz { padding: 20px; }
+  .quiz h4 { margin: 18px 0 20px; font-size: 25px; }
+  .quiz .score { color: #6243c6; font-weight: 700; display: flex; justify-content: space-between; }
+  .quiz .track { background: #dddfe9; height: 9px; margin-top: 14px; border-radius: 12px; }
+  .quiz .track::after { content: ""; display: block; width: 80%; background: #7453dc; height: 100%; border-radius: inherit; }
+  .choice { background: white; padding: 16px; margin-top: 9px; border-radius: 15px; font-weight: 600; font-size: 18px; }
+  .choice.on { background: #d5f7dd; color: #126235; box-shadow: inset 0 0 0 2px #4bb26a; }
+  .quiz .reward { margin: 18px 0 0; background: #e5ddff; border-radius: 16px; padding: 16px; color: #462591; font-size: 17px; }
 </style>
 </head>
 <body>
@@ -648,38 +728,33 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <img class="hero__bg hero__bg--1" src="img/hero-bg-1.svg" width="1771" height="1771" alt="">
     <img class="hero__bg hero__bg--2" src="img/hero-bg-2.svg" width="1565" height="1565" alt="">
     <div class="hero__head">
-      <p class="hero__class">Чтение с ИИ · 5–7 классы</p>
-      <h1 class="t-hero">Как пересказать<br>главу у доски?</h1>
-      <p class="t-lead">ИИ напомнит, кто есть кто, и задаст вопросы по главе</p>
+      <h1 class="t-hero">Читалка с ИИ<br>для школы</h1>
+      <p class="t-lead">Скучно читать классику? Здесь есть рилсы по главам, квизы и чат с героями.</p>
     </div>
     <div class="hero__phone">
       <div class="phone" aria-hidden="true">
         <div class="ph-screen">
-          <div class="scr" data-timeline data-loop="11000">
-            <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
+          <div class="scr study" data-timeline data-loop="12000">
+                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
             <div class="nb">
               <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
               <span class="nb__title">Дубровский</span>
               <span class="nb__act">Aa</span>
             </div>
-            <div class="rd">
-              <div class="chap">Глава I</div>
-              «<span class="sel fx-sel" data-at="500"><i></i>Псарня чудная<i></i></span>, — сказал он, — вряд людям вашим житье такое ж, как вашим собакам».
-            </div>
-            <div class="ios-card hero-pop fx" data-at="1100">
-              <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#5e5ce6"/></svg>Помощник</span>
-              <p class="ios-txt" data-type="1500"><b>Дубровский упрекает Троекурова.</b> У соседа собаки живут лучше, чем крепостные. Один из слуг в ответ высмеивает бедность самого Дубровского.</p>
-              <div class="ios-btns fx" data-at="3600">
-                <span class="ios-btn ios-btn--fill">Читать дальше</span>
-                <span class="ios-btn">В заметки</span>
+            <div class="reel">
+                  <div class="frame" data-at="0" data-until="4000">
+                    <div class="art letter"></div><p>Письмо от няни. Отец болен, а дом забирает сосед.</p>
+                  </div>
+                  <div class="frame" data-at="4000" data-until="8000">
+                    <div class="art home"></div><p>Владимир возвращается в Кистенёвку после долгой разлуки.</p>
+                  </div>
+                  <div class="frame" data-at="8000">
+                    <div class="art fire"></div><p>После смерти отца Владимир решает сжечь дом. Почему?</p>
+                  </div>
+                  <strong>▶ Дубровский · 12 секунд</strong>
+                  <span class="chip" style="position:absolute;right:14px;top:20px;background:white">К главе ›</span>
+                </div>
               </div>
-              <div class="hero-ask fx" data-at="4300">
-                <span class="hero-ask__label">Ещё можно спросить</span>
-                <span class="hero-ask__q">Почему Дубровский уехал?</span>
-                <span class="hero-ask__q">Кто такой псарь?</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -687,13 +762,13 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 2. Возможности -->
   <section class="section features" id="features">
-    <h2 class="t-title" data-reveal>Как подготовиться к уроку</h2>
+    <h2 class="t-title" data-reveal>Что есть в читалке</h2>
 
 
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Успей к уроку</h3>
-        <p class="t-body">Укажи срок и свободные дни. Читалка распределит главы по вечерам.</p>
+        <h3 class="t-feature">Квизы и награды</h3>
+        <p class="t-body">За верные ответы после главы начисляются баллы. Серия правильных ответов открывает новый значок.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -706,20 +781,197 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
               <span class="nb__title">Дубровский</span>
               <span class="nb__act">Aa</span>
             </div>
-            <h4>Прочитать к пятнице</h4><p class="sub">Главы I–VI · 3 вечера</p>
-                <div class="ios-card fx" data-at="200">
-                  <span class="chip">Понедельник · готово</span>
-                  <p class="ios-txt">Главы I и II</p>
+            <div class="quiz">
+                  <div class="score"><span>Вопрос 4 из 5</span><span>★ 120 баллов</span></div>
+                  <div class="track"></div>
+                  <h4>Кто прислал Владимиру письмо о болезни отца?</h4>
+                  <div class="choice">Маша Троекурова</div>
+                  <div class="choice" data-at="1500">Няня Егоровна</div>
+                  <div class="choice">Кучер Антон</div>
+                  <p class="reward fx" data-at="2000"><b>Верно! +20 баллов</b><br>Ещё один ответ до значка «Знаток сюжета».</p>
                 </div>
-                <div class="ios-card fx" data-at="1050">
-                  <span class="chip">Сегодня · 18 минут</span>
-                  <p class="ios-txt">Главы III и IV</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text" data-reveal>
+        <h3 class="t-feature">Чат с героями</h3>
+        <p class="t-body">В чате можно спросить Дубровского, почему он бросил всё и уехал из Петербурга.</p>
+      </div>
+      <div class="feature__media" data-play>
+        <div class="feature__phone">
+          <div class="phone phone--sm" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="scr" data-timeline data-loop="9000">
+                <div class="sb" style="background:rgba(249,249,249,.94)"><span>9:41</span><span class="sb__icons" data-status></span></div>
+                <div class="chat-nb">
+                  <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="avatar art letter"></span>
+                  <div class="chat-name">Владимир Дубровский ›</div>
                 </div>
-                <div class="ios-card fx" data-at="1900">
-                  <span class="chip">Четверг · 22 минуты</span>
-                  <p class="ios-txt">Главы V и VI</p>
+                <div class="msgs">
+                  <span class="msgs__time">Диалог с героем · ИИ</span>
+                  <div class="b b--me fx" data-at="300">Почему ты уехал из Петербурга?</div>
+                  <div class="b b--them fx tp" data-at="1100" data-typed="2300"><span class="dots"><i></i><i></i><i></i></span><span class="txt">Няня написала, что отец болен и мы можем потерять дом.</span></div>
+                  <div class="b b--me fx" data-at="3400">Ты давно не видел отца?</div>
+                  <div class="b b--them fx tp" data-at="4200" data-typed="5400"><span class="dots"><i></i><i></i><i></i></span><span class="txt">С восьми лет. Я учился в Петербурге, а потом остался там служить.</span></div>
                 </div>
-                <span class="ios-btn ios-btn--fill fx" data-at="2900">Начать главу III</span>
+                <div class="chat-input">
+                  <div class="chat-input__field">Спроси героя…</div>
+                  <div class="chat-input__send"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text" data-reveal>
+        <h3 class="t-feature">Рилсы по книге</h3>
+        <p class="t-body">Короткие ролики показывают поворотные моменты сюжета. Из ролика можно перейти к главе.</p>
+      </div>
+      <div class="feature__media" data-play>
+        <div class="feature__phone">
+          <div class="phone phone--sm" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="scr study" data-timeline data-loop="12000">
+                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
+            <div class="nb">
+              <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
+              <span class="nb__title">Дубровский</span>
+              <span class="nb__act">Aa</span>
+            </div>
+            <div class="reel">
+                  <div class="frame" data-at="0" data-until="4000">
+                    <div class="art letter"></div><p>Письмо от няни. Отец болен, а дом забирает сосед.</p>
+                  </div>
+                  <div class="frame" data-at="4000" data-until="8000">
+                    <div class="art home"></div><p>Владимир возвращается в Кистенёвку после долгой разлуки.</p>
+                  </div>
+                  <div class="frame" data-at="8000">
+                    <div class="art fire"></div><p>После смерти отца Владимир решает сжечь дом. Почему?</p>
+                  </div>
+                  <strong>▶ Дубровский · 12 секунд</strong>
+                  <span class="chip" style="position:absolute;right:14px;top:20px;background:white">К главе ›</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text" data-reveal>
+        <h3 class="t-feature">ИИ-помощник</h3>
+        <p class="t-body">Объясняет старые слова и поступки героев прямо в книге. Не придётся искать, что такое псарня.</p>
+      </div>
+      <div class="feature__media" data-play>
+        <div class="feature__phone">
+          <div class="phone phone--sm" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="scr study" data-timeline data-loop="12000">
+                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
+            <div class="nb">
+              <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
+              <span class="nb__title">Дубровский</span>
+              <span class="nb__act">Aa</span>
+            </div>
+            <div class="msgs"><span class="msgs__time">Вопрос по главе I</span>
+                  <div class="b b--me fx" data-at="250">А что такое псарня?</div>
+                  <div class="b b--them fx" data-at="1750">Место, где держат охотничьих собак. Троекуров очень гордился своей псарней.</div>
+                  <div class="b b--me fx" data-at="3250">Почему тогда Дубровский обиделся?</div>
+                  <div class="b b--them fx" data-at="4750">Псарь намекнул, что в собачьей конуре удобнее, чем в доме Дубровского. А хозяин рассмеялся вместе с гостями.</div>
+</div><div class="chat-input"><div class="chat-input__field">Спросить о главе…</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text" data-reveal>
+        <h3 class="t-feature">Оживление сцен</h3>
+        <p class="t-body">ИИ рисует сцену по выделенному отрывку. Так проще представить, где всё происходит.</p>
+      </div>
+      <div class="feature__media" data-play>
+        <div class="feature__phone">
+          <div class="phone phone--sm" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="scr" data-timeline data-loop="8000">
+                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
+                <div class="nb">
+                  <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
+                  <span class="nb__title">Дубровский</span>
+                  <span class="nb__act">Aa</span>
+                </div>
+                <div class="rd">
+                  <div class="chap">Глава III</div>
+                  <span class="sel on"><i></i>За берёзами показался родной дом Владимира.<i></i></span>
+                </div>
+                <div class="ios-card scene">
+                  <div class="scene__img">
+                    <div class="art fx home" data-at="1900"></div>
+                  </div>
+                  <div class="scene__row">
+                    <div class="scene__state">
+                      <span class="chip fx" data-at="0" data-until="1900"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#5e5ce6"/></svg>Рисую сцену…</span>
+                      <span class="chip fx" data-at="1900" style="color:#248a3d;background:rgba(52,199,89,.14)"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#248a3d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Готово</span>
+                    </div>
+                    <span class="ios-btn">Ещё вариант</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature__text" data-reveal>
+        <h3 class="t-feature">Озвучка книг</h3>
+        <p class="t-body">Книгу можно слушать по дороге в школу. Подсветка помогает следить за текстом.</p>
+      </div>
+      <div class="feature__media" data-play>
+        <div class="feature__phone">
+          <div class="phone phone--sm" aria-hidden="true">
+            <div class="ph-screen">
+              <div class="scr" data-audio>
+                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
+                <div class="nb">
+                  <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
+                  <span class="nb__title">Дубровский</span>
+                  <span class="nb__act">Aa</span>
+                </div>
+                <div class="rd aud">
+                  <div class="chap">Глава III</div>
+                  <span data-words>Владимир Дубровский воспитывался в Кадетском корпусе и выпущен был корнетом в гвардию. Отец не щадил ничего для приличного его содержания.</span>
+                </div>
+                <div class="player">
+                  <div class="player__top">
+                    <span class="player__cover art letter"></span>
+                    <div class="player__meta">
+                      <div class="player__name">Глава III</div>
+                      <div class="player__sub">Читает Анна</div>
+                    </div>
+                    <span class="player__speed">1×</span>
+                  </div>
+                  <div class="player__bar"><span data-progress></span></div>
+                  <div class="player__time"><span data-elapsed>0:00</span><span>−4:12</span></div>
+                  <div class="player__ctrl">
+                    <svg width="34" height="22" viewBox="0 0 34 22"><path d="M16 1 4 11l12 10zM30 1 18 11l12 10z" fill="#1c1c1e"/></svg>
+                    <svg width="34" height="36" viewBox="0 0 34 36"><rect x="4" y="2" width="9" height="32" rx="2.5" fill="#1c1c1e"/><rect x="21" y="2" width="9" height="32" rx="2.5" fill="#1c1c1e"/></svg>
+                    <svg width="34" height="22" viewBox="0 0 34 22"><path d="M18 1l12 10-12 10zM4 1l12 10L4 21z" fill="#1c1c1e"/></svg>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -730,7 +982,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <div class="feature">
       <div class="feature__text" data-reveal>
         <h3 class="t-feature">Кто есть кто</h3>
-        <p class="t-body">Нажми на фамилию и узнай, о каком Дубровском речь — об отце или о сыне.</p>
+        <p class="t-body">Карточки героев помогут отличить двух Дубровских и вспомнить, кто с кем поссорился.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -766,37 +1018,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Почему они поссорились?</h3>
-        <p class="t-body">Спроси прямо в книге, чем слуга Троекурова обидел Дубровского.</p>
-      </div>
-      <div class="feature__media" data-play>
-        <div class="feature__phone">
-          <div class="phone phone--sm" aria-hidden="true">
-            <div class="ph-screen">
-              <div class="scr study" data-timeline data-loop="12000">
-                <div class="sb"><span>9:41</span><span class="sb__icons" data-status></span></div>
-            <div class="nb">
-              <span class="nb__back"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2 2 10l8 8" fill="none" stroke="#007aff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Книги</span>
-              <span class="nb__title">Дубровский</span>
-              <span class="nb__act">Aa</span>
-            </div>
-            <div class="msgs"><span class="msgs__time">Вопрос по главе I</span>
-                  <div class="b b--me fx" data-at="250">А что такое псарня?</div>
-                  <div class="b b--them fx" data-at="1750">Место, где держат охотничьих собак. Троекуров очень гордился своей псарней.</div>
-                  <div class="b b--me fx" data-at="3250">Почему тогда Дубровский обиделся?</div>
-                  <div class="b b--them fx" data-at="4750">Псарь намекнул, что в собачьей конуре удобнее, чем в доме Дубровского. А хозяин рассмеялся вместе с гостями.</div>
-</div><div class="chat-input"><div class="chat-input__field">Спросить о главе…</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Проверь себя</h3>
-        <p class="t-body">Перескажи главу своими словами. Помощник подскажет, что стоит добавить.</p>
+        <h3 class="t-feature">Тренировка пересказа</h3>
+        <p class="t-body">Вопросы по главе помогут вспомнить важные события перед ответом у доски.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -821,6 +1044,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
         </div>
       </div>
     </div>
+
   </section>
 
   <!-- 3. Книги -->
@@ -849,21 +1073,21 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 4. Только чтение -->
   <section class="section focus">
-    <h2 class="t-title" data-reveal>Что вспомнить перед уроком</h2>
+    <h2 class="t-title" data-reveal>Как устроена игра</h2>
     <div class="cards">
       <article class="card" data-reveal style="--d:0s">
-        <h3 class="card__title">Герои</h3>
-        <p class="card__text">Кто из двух Дубровских служит в Петербурге?</p>
+        <h3 class="card__title">Квизы</h3>
+        <p class="card__text">После каждой главы открываются вопросы по сюжету.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><path fill="#c8f169" d="M10 38Q54 20 100 44Q146 20 190 38V172Q142 154 100 178Q54 154 10 172Z"/><path stroke="#346dff" stroke-width="10" fill="none" d="M100 44V178M30 70L76 74M30 96L76 100M124 74L170 70M124 100L170 96"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.12s">
-        <h3 class="card__title">События</h3>
-        <p class="card__text">С чего началась ссора на псарне?</p>
+        <h3 class="card__title">Баллы</h3>
+        <p class="card__text">Каждый верный ответ приносит 20 баллов.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><rect x="25" y="15" width="150" height="174" rx="23" fill="#c8f169"/><path stroke="#346dff" stroke-width="10" fill="none" d="M47 64L58 75L77 50M90 64H152M47 106L58 117L77 92M90 106H152M47 148L58 159L77 134M90 148H152"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.24s">
-        <h3 class="card__title">Последствия</h3>
-        <p class="card__text">Как ссора соседей привела к суду?</p>
+        <h3 class="card__title">Награды</h3>
+        <p class="card__text">Пять верных ответов подряд дают значок «Знаток сюжета».</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><circle cx="86" cy="86" r="72" fill="#c8f169"/><path d="M137 137L188 188" stroke="#346dff" stroke-width="26"/><path fill="#346dff" d="M46 65H78V98L58 119H43L56 96H46ZM92 65H124V98L104 119H89L102 96H92Z"/></svg>
       </article>
     </div>
@@ -975,6 +1199,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     this.typers.forEach(function (t) { t.words.forEach(function (w) { w.classList.remove('on'); }); });
   };
   Timeline.prototype.final = function () {
+    this.reset();
     this.items.forEach(function (el) { if (!el.hasAttribute('data-until')) el.classList.add('on'); });
     this.typed.forEach(function (el) { el.classList.add('typed'); });
     this.typers.forEach(function (t) { t.words.forEach(function (w) { w.classList.add('on'); }); });
@@ -997,6 +1222,35 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   };
   Timeline.prototype.stop = function () { this.timers.forEach(clearTimeout); this.timers = []; };
 
+  // --- Озвучка: подсветка слов по ходу чтения ---
+  function Audio(root) {
+    var holder = root.querySelector('[data-words]');
+    holder.innerHTML = holder.textContent.split(/(\s+)/).map(function (w) {
+      return /\s+/.test(w) || w === '—' ? w : '<span class="w">' + w + '</span>';
+    }).join('');
+    this.words = holder.querySelectorAll('.w');
+    this.bar = root.querySelector('[data-progress]');
+    this.time = root.querySelector('[data-elapsed]');
+    this.i = 0; this.timer = null;
+  }
+  Audio.prototype.tick = function () {
+    var w = this.words, i = this.i;
+    if (i >= w.length) { w.forEach(function (x) { x.classList.remove('done', 'now'); }); this.i = i = 0; }
+    if (i > 0) { w[i - 1].classList.remove('now'); w[i - 1].classList.add('done'); }
+    w[i].classList.add('now');
+    var p = (i + 1) / w.length;
+    this.bar.style.width = (p * 36 + 4) + '%';
+    var sec = Math.round(p * 10 + 2);
+    this.time.textContent = '0:' + (sec < 10 ? '0' : '') + sec;
+    this.i++;
+  };
+  Audio.prototype.play = function () {
+    var a = this;
+    if (reduce) { a.words.forEach(function (x, k) { x.classList.toggle('done', k < 9); x.classList.toggle('now', k === 9); }); a.bar.style.width = '18%'; return; }
+    if (!a.timer) a.timer = setInterval(function () { a.tick(); }, 360);
+  };
+  Audio.prototype.stop = function () { clearInterval(this.timer); this.timer = null; };
+
   // Первый экран: проигрываем сразу
   var heroTl = new Timeline(document.querySelector('.hero [data-timeline]'));
   heroTl.play();
@@ -1005,6 +1259,10 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   var players = new Map();
   document.querySelectorAll('[data-play]').forEach(function (media) {
     var scr = media.querySelector('.scr');
+    if (scr.hasAttribute('data-audio')) {
+      players.set(media, new Audio(scr));
+      return;
+    }
     var timeline = new Timeline(scr);
     timeline.final();
     players.set(media, timeline);
@@ -1017,7 +1275,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
         p.play();
       } else {
         p.stop();
-        p.final();
+        if (p instanceof Timeline) p.final();
       }
     });
   }, { threshold: 0.35 });
