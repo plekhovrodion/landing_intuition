@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Интуиция — читалка для 1–4 классов</title>
-<meta name="description" content="Читалка для 1–4 классов: ИИ-помощник объясняет ребёнку непонятное прямо в книге. Озвучка, оживление сцен, общение с героями.">
-<link rel="canonical" href="https://readintuition.ru/kids/">
+<title>Ребёнок читает, но не понимает? — Интуиция для 1–4 классов</title>
+<meta name="description" content="ИИ объяснит незнакомые слова прямо в книге. Книги для 1–4 классов в приложении «Интуиция».">
+<link rel="canonical" href="https://plekhovrodion.github.io/landing_intuition/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=Roboto:wght@400&display=swap" rel="stylesheet">
@@ -659,6 +659,38 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     .shelf:not(.in) .book, .shelf:not(.in) .cover, .feature__media:not(.in) .feature__phone { transform: none; }
     .shelf:not(.in) .book--lean { transform: rotate(-8deg); }
   }
+
+  .hero__head { top: 104px; gap: 28px; }
+  .hero__class { font-size: 24px; font-weight: 600; color: var(--lime); line-height: 1.1; }
+  .hero__head .t-hero { width: 1150px; font-size: min(94px, 8.2vw); }
+  .hero__head .t-lead { width: 720px; text-wrap: balance; }
+  .t-title, .t-feature, .card__title, .final .t-lead { text-wrap: balance; }
+  .t-title { font-size: min(76px, 6vw); width: 960px; }
+  .t-feature { font-size: min(52px, 3.5vw); }
+  .cover__title { font-size: 26px; }
+  .card { padding-bottom: 172px; }
+  .card__title { font-size: min(36px, 2.45vw); }
+  .card__text { max-width: 100%; }
+  .card__art { width: 180px; height: 180px; }
+  .final .t-hero { font-size: min(84px, 7vw); }
+  @media (max-width: 1180px) {
+    .card__title { font-size: 32px; }
+  }
+  @media (max-width: 900px) {
+    .hero__head { top: 81px; gap: 19px; }
+    .hero__class { font-size: 18px; }
+    .hero__head .t-hero { font-size: min(64px, 8.5vw); }
+    .hero__head .t-lead { width: 495px; font-size: clamp(19px, 5vw, 24px); }
+    .hero__phone { top: clamp(302px, 57vw, 375px); }
+    .hero { height: clamp(785px, 114vw, 850px); }
+    .hero__bg { margin-top: -43px; }
+    .card { padding-bottom: 145px; }
+    .card__title { font-size: min(30px, 7.6vw); }
+    .card__art { width: 150px; height: 150px; }
+    .t-title, .final .t-hero { font-size: min(44px, 8.6vw); }
+    .t-feature { font-size: min(34px, 8vw); }
+    .shelf { zoom: min(.6, calc((100vw - 40px) / 990px)); }
+  }
 </style>
 </head>
 <body>
@@ -676,8 +708,9 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <img class="hero__bg hero__bg--1" src="img/hero-bg-1.svg" width="1771" height="1771" alt="">
     <img class="hero__bg hero__bg--2" src="img/hero-bg-2.svg" width="1565" height="1565" alt="">
     <div class="hero__head">
-      <h1 class="t-hero">Читалка для 1-4 классов</h1>
-      <p class="t-lead">ИИ-помощник, который объясняет ребёнку непонятное прямо в книге</p>
+      <p class="hero__class">Чтение с ИИ · 1–4 классы</p>
+      <h1 class="t-hero">Ребёнок читает,<br>но не понимает?</h1>
+      <p class="t-lead">ИИ объяснит незнакомые слова прямо в книге</p>
     </div>
     <div class="hero__phone">
       <div class="phone" aria-hidden="true">
@@ -714,13 +747,13 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 2. Возможности -->
   <section class="section features" id="features">
-    <h2 class="t-title" data-reveal>Ребёнок захочет читать</h2>
+    <h2 class="t-title" data-reveal>Как понять сложный отрывок</h2>
 
     <!-- Оживление сцен -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Оживление сцен</h3>
-        <p class="t-body">Генерация сцен в 1 клик: выделите эпизод, и он превратится в картинку</p>
+        <h3 class="t-feature">Картинка к отрывку</h3>
+        <p class="t-body">Ребёнок выделит описание каморки папы Карло и увидит, как она выглядит.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -759,8 +792,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <!-- ИИ-помощник -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">ИИ-помощник</h3>
-        <p class="t-body">Непонятное слово или эпизод — одно нажатие, и помощник объяснит простыми словами</p>
+        <h3 class="t-feature">Подсказки к словам</h3>
+        <p class="t-body">Что такое азбука? Достаточно нажать на слово в тексте.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -798,8 +831,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <!-- Общение с героями -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Общение с героями</h3>
-        <p class="t-body">Ребёнок может спросить Буратино, зачем он продал азбуку, а Мальвину — почему она его воспитывает</p>
+        <h3 class="t-feature">Вопросы героям</h3>
+        <p class="t-body">Пусть ребёнок спросит у Буратино, зачем он продал азбуку.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -833,8 +866,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <!-- Озвучка -->
     <div class="feature">
       <div class="feature__text" data-reveal>
-        <h3 class="t-feature">Озвучка книг</h3>
-        <p class="t-body">Книгу читает живой голос, а слова подсвечиваются по ходу чтения</p>
+        <h3 class="t-feature">Чтение вслух</h3>
+        <p class="t-body">Диктор читает, а подсветка помогает следить за строкой.</p>
       </div>
       <div class="feature__media" data-play>
         <div class="feature__phone">
@@ -879,7 +912,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 3. Книги -->
   <section class="section books" id="books">
-    <h2 class="t-title" data-reveal>программа 1-4 класса и летние списки</h2>
+    <h2 class="t-title" data-reveal>Книги для<br>1–4&nbsp;классов</h2>
     <div class="shelf" data-shelf>
       <div class="book" style="--i:0;--w:70px;--h:470px;--bg:#ff8a5b"><span class="book__t"><span class="book__title">Сказки</span></span></div>
       <div class="book" style="--i:1;--w:52px;--h:390px;--bg:#f3efe6"><span class="book__t"><span class="book__title">Филиппок</span></span></div>
@@ -903,21 +936,21 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 
   <!-- 4. Только чтение -->
   <section class="section focus">
-    <h2 class="t-title" data-reveal>Экран работает только на чтение</h2>
+    <h2 class="t-title" data-reveal>Как следить за чтением</h2>
     <div class="cards">
       <article class="card" data-reveal style="--d:0s">
-        <h3 class="card__title">Без рекламы</h3>
-        <p class="card__text">Только книга и помощник, никаких баннеров</p>
-        <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 78h40l70-46v136L70 122H30z" fill="#c8f169"/><path d="M48 122h30l14 50H62z" fill="#346dff"/><path d="M160 76l26-14M164 100h30M160 124l26 14" stroke="#c8f169" stroke-width="12" stroke-linecap="round"/><path d="M16 20l172 168" stroke="#346dff" stroke-width="16" stroke-linecap="round"/></svg>
+        <h3 class="card__title">Книги</h3>
+        <p class="card__text">Посмотрите, какую книгу сейчас читает ребёнок.</p>
+        <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><path fill="#c8f169" d="M10 38Q54 20 100 44Q146 20 190 38V172Q142 154 100 178Q54 154 10 172Z"/><path stroke="#346dff" stroke-width="10" fill="none" d="M100 44V178M30 70L76 74M30 96L76 100M124 74L170 70M124 100L170 96"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.12s">
-        <h3 class="card__title">Без игр и соцсетей</h3>
-        <p class="card__text">Ни ленты, ни лайков, ни чатов с незнакомыми</p>
-        <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><path d="M56 56h88c30 0 52 26 46 58l-8 42c-4 22-30 30-46 14l-22-22H86l-22 22c-16 16-42 8-46-14l-8-42c-6-32 16-58 46-58z" fill="#c8f169"/><path d="M56 92v36M38 110h36" stroke="#346dff" stroke-width="12" stroke-linecap="round"/><circle cx="140" cy="98" r="9" fill="#346dff"/><circle cx="160" cy="120" r="9" fill="#346dff"/><path d="M16 20l172 168" stroke="#346dff" stroke-width="16" stroke-linecap="round"/></svg>
+        <h3 class="card__title">Цель на день</h3>
+        <p class="card__text">Договоритесь читать по 10 минут в день и задайте цель в приложении.</p>
+        <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><rect x="25" y="15" width="150" height="174" rx="23" fill="#c8f169"/><path stroke="#346dff" stroke-width="10" fill="none" d="M47 64L58 75L77 50M90 64H152M47 106L58 117L77 92M90 106H152M47 148L58 159L77 134M90 148H152"/></svg>
       </article>
       <article class="card" data-reveal style="--d:.24s">
-        <h3 class="card__title">Время и отчёт родителю</h3>
-        <p class="card__text">Цель на день и отчёт, сколько ребёнок читал</p>
+        <h3 class="card__title">Время чтения</h3>
+        <p class="card__text">В отчёте видно, сколько минут ребёнок читал сегодня.</p>
         <svg class="card__art" viewBox="0 0 200 200" aria-hidden="true"><rect x="80" y="8" width="40" height="22" rx="6" fill="#346dff"/><circle cx="100" cy="114" r="80" fill="#c8f169"/><path class="card__hand" d="M100 114V62" stroke="#346dff" stroke-width="14" stroke-linecap="round"/><path d="M100 114l34 24" stroke="#346dff" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="114" r="12" fill="#346dff"/></svg>
       </article>
     </div>
@@ -927,8 +960,8 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
   <section class="section final" id="subscribe">
     <img class="final__pattern" src="img/final-pattern.svg" width="1524" height="1648" alt="">
     <div class="final__inner">
-      <h2 class="t-hero" data-reveal>Оформите подписку<br>за&nbsp;299&nbsp;₽&nbsp;/&nbsp;мес</h2>
-      <p class="t-lead" data-reveal style="--d:.1s">ИИ-помощник, который объясняет ребёнку непонятное прямо в книге</p>
+      <h2 class="t-hero" data-reveal>Подписка<br>299&nbsp;₽ в месяц</h2>
+      <p class="t-lead" data-reveal style="--d:.1s">Оставьте контакт, и мы сообщим о запуске.</p>
       <button class="cta" type="button" data-open-form data-reveal style="--d:.2s">Записаться</button>
     </div>
   </section>
@@ -941,7 +974,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
     <button class="lead__close" type="button" data-close aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
     <form id="form" novalidate>
       <h2 class="lead__title" id="modal-title">Предзапись</h2>
-      <p class="lead__text">Подписка 299 ₽ в месяц. Оставьте контакт, и мы напишем, когда откроем доступ.</p>
+      <p class="lead__text">Оставьте контакт, и мы сообщим о запуске.</p>
       <label class="lead__label" for="contact">Телефон или email</label>
       <input class="lead__input" id="contact" name="contact" type="text" inputmode="email" autocomplete="email" placeholder="mama@mail.ru или +7…">
       <div class="lead__err" id="err">Проверьте телефон или email</div>
@@ -953,7 +986,7 @@ ym(103865051, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
         <input type="radio" name="grade" id="g4" value="4"><label for="g4">4<span> класс</span></label>
       </div>
       <button class="lead__submit" type="submit">Записаться</button>
-      <p class="lead__small">Без спама, только письмо о запуске</p>
+      <p class="lead__small">Предзапись бесплатная</p>
     </form>
     <div class="lead-done">
       <div class="lead-done__check"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#162542" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
